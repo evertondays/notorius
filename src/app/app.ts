@@ -1,12 +1,63 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('notorius');
+export class AppComponent {
+  taskName: string = '';
+  isRunning: boolean = false;
+  elapsedTime: number = 0; // in seconds
+  timerInterval: any;
+
+  toggleTimer() {
+    if (this.isRunning) {
+      this.stopTimer();
+    } else {
+      this.startTimer();
+    }
+  }
+
+  startTimer() {
+    if (!this.taskName.trim()) {
+      alert('Please enter a task name first!');
+      return;
+    }
+    this.isRunning = true;
+    this.timerInterval = setInterval(() => {
+      this.elapsedTime++;
+    }, 1000);
+  }
+
+  stopTimer() {
+    this.isRunning = false;
+    clearInterval(this.timerInterval);
+  }
+
+  resetTimer() {
+    this.stopTimer();
+    this.elapsedTime = 0;
+    this.taskName = '';
+  }
+
+  formatTime(seconds: number): string {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remainingSeconds = seconds % 60;
+
+    const hDisplay = hours > 0 ? `${this.pad(hours)}:` : '';
+    const mDisplay = `${this.pad(minutes)}:`;
+    const sDisplay = `${this.pad(remainingSeconds)}`;
+
+    return `${hDisplay}${mDisplay}${sDisplay}`;
+  }
+
+  private pad(val: number): string {
+    return val < 10 ? `0${val}` : `${val}`;
+  }
 }
