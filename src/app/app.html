@@ -9,14 +9,14 @@
     </div>
 
     <div class="timer-display">
-      {{ formatTime(elapsedTime) }}
+      {{ formatTime(elapsedTime()) }}
     </div>
 
     <div class="controls">
       <button class="btn-primary" (click)="toggleTimer()">
         {{ isRunning ? 'Stop' : 'Start Focus' }}
       </button>
-      <button class="btn-secondary" (click)="resetTimer()" [disabled]="elapsedTime === 0 && !isRunning">
+      <button class="btn-secondary" (click)="resetTimer()" [disabled]="elapsedTime() === 0 && !isRunning">
         Reset
       </button>
     </div>

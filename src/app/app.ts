@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal, WritableSignal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -10,9 +10,9 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './app.scss'
 })
 export class AppComponent {
+  public elapsedTime: WritableSignal<number> = signal(0); // in seconds
   taskName: string = '';
   isRunning: boolean = false;
-  elapsedTime: number = 0; // in seconds
   timerInterval: any;
 
   toggleTimer() {
@@ -28,9 +28,10 @@ export class AppComponent {
       alert('Please enter a task name first!');
       return;
     }
+
     this.isRunning = true;
     this.timerInterval = setInterval(() => {
-      this.elapsedTime++;
+      this.elapsedTime.update(value => value + 1);;
     }, 1000);
   }
 
@@ -41,7 +42,7 @@ export class AppComponent {
 
   resetTimer() {
     this.stopTimer();
-    this.elapsedTime = 0;
+    this.elapsedTime.set(0);
     this.taskName = '';
   }
 
